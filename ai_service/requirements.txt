@@ -1,0 +1,30 @@
+# Service IA Radio-Diagnostic : versions relevées dans l'environnement conda ia_env
+# (Python 3.11). Installation : pip install -r ai_service/requirements.txt
+#
+# torch/torchvision : version CUDA 13.0 ; pour une autre version de CUDA ou pour
+# le CPU, installer d'abord torch depuis https://pytorch.org puis le reste.
+
+# API
+fastapi==0.135.3
+uvicorn==0.44.0
+python-multipart==0.0.26
+
+# Modèle
+torch==2.11.0
+torchvision==0.26.0
+transformers==4.24.0
+pytorch-lightning==2.6.5
+omegaconf==2.3.1
+gloria @ git+https://github.com/marshuang80/gloria.git@416466af1036294301a872e4da169fefc137a192
+
+# Prétraitement des images
+opencv-python-headless==5.0.0.93
+pillow==12.1.1
+albumentations==0.5.2
+numpy==1.26.4
+nltk==3.10.0
+scikit-learn==1.8.0
+
+# Scripts de recherche (hors API)
+pandas==3.0.1
+tqdm==4.67.3

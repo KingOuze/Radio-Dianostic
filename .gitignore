@@ -1,0 +1,27 @@
+# Données médicales : radiographies téléversées par les utilisateurs.
+# Ne jamais les versionner.
+backend/uploads/
+
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+
+# Dépendances et builds
+node_modules/
+frontend/dist/
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Journaux
+*.log
+npm-debug.log*
+
+# Éditeurs et système
+.vscode/*
+!.vscode/settings.json
+.idea/
+.DS_Store

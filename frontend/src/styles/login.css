@@ -1,0 +1,215 @@
+/* =========================================
+   PAGE DE CONNEXION - RADIO-DIAGNOSTIC
+========================================= */
+
+.login-page {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #edf5ff 0%, #f7faff 50%, #e8f2ff 100%);
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* Formes décoratives */
+
+.login-page::before,
+.login-page::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(43, 126, 218, 0.08);
+    pointer-events: none;
+}
+
+.login-page::before {
+    width: 450px;
+    height: 450px;
+    top: -180px;
+    right: -120px;
+}
+
+.login-page::after {
+    width: 350px;
+    height: 350px;
+    bottom: -160px;
+    left: -100px;
+}
+
+/* Carte de connexion */
+/* Carte plus grande */
+.login-card {
+    width: 100%;
+    max-width: 520px;
+    padding: 55px 50px;
+    position: relative;
+    z-index: 1;
+    background: #ffffff;
+    border: 1px solid #e7eef8;
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(31, 82, 140, 0.12);
+    animation: loginAppear 0.5s ease;
+}
+
+/* En-tête */
+.login-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.login-header h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+/* Formulaire */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: 100%;
+}
+
+/* Chaque groupe : titre au-dessus du champ */
+.login-form .form-group {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100%;
+    gap: 10px;
+}
+
+/* Libellés */
+.login-form .form-group label {
+    display: block;
+    width: 100%;
+    margin: 0;
+    color: #344b66;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Champs */
+.login-form .form-group input {
+    display: block;
+    width: 100%;
+    height: 53px;
+    box-sizing: border-box;
+    padding: 0 16px;
+    border: 1px solid #dce5f0;
+    border-radius: 10px;
+    outline: none;
+    background: #fbfdff;
+    color: #243b53;
+    font-family: inherit;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+/* Bouton */
+.login-button {
+    width: 100%;
+    min-height: 53px;
+    margin-top: 5px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .login-card {
+        max-width: 100%;
+        padding: 35px 23px;
+    }
+}
+
+/* Indicateur de chargement */
+
+.login-spinner {
+    width: 17px;
+    height: 17px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: loginSpin 0.7s linear infinite;
+}
+
+/* Pied de page */
+
+.login-footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #edf1f6;
+    text-align: center;
+}
+
+.login-footer p {
+    margin: 0;
+    color: #8a9bb0;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* Animations */
+
+@keyframes loginAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes errorAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes loginSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+    .login-page {
+        padding: 20px 15px;
+    }
+
+    .login-card {
+        padding: 35px 23px;
+        border-radius: 16px;
+    }
+
+    .login-header h1 {
+        font-size: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .login-card,
+    .login-error,
+    .login-spinner {
+        animation: none;
+    }
+
+    .login-button,
+    .login-form input {
+        transition: none;
+    }
+}

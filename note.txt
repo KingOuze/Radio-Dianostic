@@ -1,0 +1,31 @@
+FONCTIONNEMENT GÉNÉRAL DU SOLUTION LOGICIELLE :
+    1. Un utilisateur importe une radiographie thoracique.
+    2. L'application effectue le prétraitement de l'image.
+    3. Le backend transmet l'image au modèle GLoRIA pré-entraîné.
+    4. Le modèle extrait les représentations visuelles.
+    5. L'application exploite ces représentations pour effectuer une recherche multimodale ou une analyse comparative avec des comptes rendus.
+    6. Les résultats sont présentés à l'utilisateur.
+
+
+
+Le checkpoint GLoRIA est correctement chargé.
+L'inférence image-texte fonctionne sur le GPU.
+Les 10 cartes d'attention sont correctement calculées et affichées.
+
+
+ÉVALUATION du model 
+    1.l'évaluation porte sur 100 radiographies ;
+    2.les scores sont des similarités cosinus entre représentations d'images et descriptions textuelles ;
+    3.les références proviennent des annotations structurées et des comptes rendus ;
+    4.les étiquettes extraites automatiquement ne constituent pas une vérité terrain clinique certifiée ;
+    5.les effectifs positifs limités rendent certaines métriques particulièrement instables.
+
+
+
+ÉTAT DE LIEU DU PROJET
+    le chargement et l'inférence du modèle GLoRIA ;
+    une expérience sur une radiographie ;
+    une expérience de robustesse des formulations ;
+    une expérience sur 100 radiographies IU X-Ray ;
+    une évaluation avec annotations structurées et comptes rendus ;
+    une gestion des négations et des formulations incertaines.

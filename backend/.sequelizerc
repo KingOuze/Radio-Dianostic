@@ -1,0 +1,8 @@
+const path = require('path');
+
+// Emplacements utilisés par sequelize-cli (migrations, seeders, configuration).
+module.exports = {
+    config: path.resolve('src', 'database', 'config.js'),
+    'migrations-path': path.resolve('src', 'database', 'migrations'),
+    'seeders-path': path.resolve('src', 'database', 'seeders')
+};
