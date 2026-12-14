@@ -181,6 +181,40 @@ export async function deleteHistory(id) {
     return handleResponse(response);
 }
 
+// ============================================
+// AVIS DES EXPERTS
+// ============================================
+
+export async function getAnalysisFeedback(analysisId) {
+    const response = await apiFetch(`${API_URL}/history/${analysisId}/feedback`);
+    return handleResponse(response);
+}
+
+// verdict : 'pertinent' | 'non_pertinent' | 'incertain'
+export async function saveAnalysisFeedback(analysisId, { description, verdict, comment = null }) {
+    const response = await apiFetch(`${API_URL}/history/${analysisId}/feedback`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ description, verdict, comment })
+    });
+
+    return handleResponse(response);
+}
+
+export async function deleteAnalysisFeedback(analysisId, description) {
+    const response = await apiFetch(`${API_URL}/history/${analysisId}/feedback`, {
+        method: 'DELETE',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ description })
+    });
+
+    return handleResponse(response);
+}
+
 
 // ============================================
 // CAS EXPÉRIMENTAUX

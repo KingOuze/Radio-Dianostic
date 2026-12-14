@@ -26,7 +26,7 @@ const request = require('supertest');
 
 const aiService = require('../src/services/ai.service');
 const app = require('../src/app');
-const { sequelize, User, Analysis, ExperimentalCase, MedicalDescription } = require('../src/models');
+const { sequelize, User, Analysis, ExperimentalCase, MedicalDescription, AnalysisFeedback } = require('../src/models');
 
 const PASSWORD = 'MotDePasse123';
 
@@ -132,5 +132,5 @@ module.exports = {
     PASSWORD,
     PNG,
     uploadDir: process.env.UPLOAD_DIR,
-    models: { User, Analysis, ExperimentalCase, MedicalDescription }
+    models: { User, Analysis, ExperimentalCase, MedicalDescription, AnalysisFeedback }
 };

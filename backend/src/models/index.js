@@ -4,6 +4,7 @@ const User = require('./User');
 const Analysis = require('./Analysis');
 const ExperimentalCase = require('./ExperimentalCase');
 const MedicalDescription = require('./MedicalDescription');
+const AnalysisFeedback = require('./AnalysisFeedback');
 
 // Un utilisateur peut posséder plusieurs analyses.
 User.hasMany(Analysis, {
@@ -65,10 +66,50 @@ Analysis.belongsTo(ExperimentalCase, {
     as: 'experimentalCase'
 });
 
+// Une analyse peut recevoir plusieurs avis d'experts,
+// supprimés avec elle.
+Analysis.hasMany(AnalysisFeedback, {
+    foreignKey: {
+        name: 'analysisId',
+        allowNull: false
+    },
+    as: 'feedbacks',
+    onDelete: 'CASCADE',
+    onUpdate: 'CASCADE'
+});
+
+AnalysisFeedback.belongsTo(Analysis, {
+    foreignKey: {
+        name: 'analysisId',
+        allowNull: false
+    },
+    as: 'analysis'
+});
+
+// L'auteur d'un avis.
+User.hasMany(AnalysisFeedback, {
+    foreignKey: {
+        name: 'userId',
+        allowNull: false
+    },
+    as: 'feedbacks',
+    onDelete: 'RESTRICT',
+    onUpdate: 'RESTRICT'
+});
+
+AnalysisFeedback.belongsTo(User, {
+    foreignKey: {
+        name: 'userId',
+        allowNull: false
+    },
+    as: 'user'
+});
+
 module.exports = {
     sequelize,
     User,
     Analysis,
     ExperimentalCase,
-    MedicalDescription
+    MedicalDescription,
+    AnalysisFeedback
 };
